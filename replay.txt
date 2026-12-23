@@ -1,0 +1,58 @@
+
+Probing 6974 ID test 2877 excluded incomplete rows True
+Values in points per 100. Locked is the realized change for both fixed choice rules.
+Model | blind | categories | probing bit on test | locked | optimized test interval | selected categories
+claude-opus-4-6 1.627339 1.783302 2.677522 2.677522 [2.81425443,2.81425443] bug_fixing code_completion code_generation code_understanding data_science multi_language
+claude-sonnet-4-6 0.000000 0.000000 0.000000 0.000000 [0.08060055,0.08060056]
+gpt-5.4 0.000000 0.460719 3.163763 3.472850 [3.52060581,3.52060581] code_generation code_refactoring code_understanding test_generation
+glm-5 0.000000 0.000000 0.699972 0.699972 [1.37637758,1.37637758] algorithm code_generation code_refactoring
+kimi-k2.5 0.000000 0.278067 0.347247 0.397946 [0.46351245,0.46351245] code_understanding data_science
+MiniMax-M2.7 0.000000 0.000000 0.000000 0.000000 [0.25951631,0.25951631]
+Qwen3-Max 0.000000 0.476190 1.868173 2.114729 [1.92932258,1.92932258] algorithm data_science multi_language test_generation
+qwen3.5-plus 0.000000 0.544549 0.848706 0.848706 [1.41590526,1.41590526] algorithm bug_fixing data_science
+Joint block [0, 1] B C O H, then optimal fee bounds 42.81331132 44.44064998 48.83005330 52.45553470 5.99037208 5.99037209
+Joint block [0, 1, 2] B C O H, then optimal fee bounds 40.24854015 44.44064998 47.63694242 52.45553470 8.69240174 8.69240174
+Joint block [6, 7] B C O H, then optimal fee bounds 44.44064998 44.44064998 51.43479550 52.45553470 2.59199144 2.59199145
+Detailed model gpt-5.4
+Same message, different single model withdrawals
+claude-opus-4-6 1.9842833969412583 locked 2.5934526704900938
+gpt-5.4 3.163763179005909 locked 3.472850191171359
+glm-5 0.0 locked 0.0
+Signal cell contributions per 100 [[17.30359518 16.72967791 20.46735836 14.49202642 13.97865369 16.81770826
+  16.99450817 13.13915885]
+ [27.1370548  25.15277141 22.34595296 24.09562275 23.20025605 19.31041247
+  23.25403198 24.54360213]]
+blind gross and fallback 44.44064998262078 44.44064998262078
+all categories gross and fallback 52.455534700382344 51.994815200903716
+one bit gross and fallback 47.604413161626695 44.44064998262078
+Gated model scores minus best other by category, contributions per 100
+{'algorithm': -2.5431583826903026, 'bug_fixing': -1.7645742092457422, 'code_completion': -2.0298922488703512, 'code_generation': -0.6256517205422315, 'code_refactoring': 0.46071949947862356, 'code_understanding': -0.45881473757386165, 'data_science': -0.9732360097323601, 'multi_language': -0.7707055961070559, 'test_generation': -0.47619047619047616}
+Detailed model glm-5
+Same message, different single model withdrawals
+claude-opus-4-6 1.5803835015641292 locked 1.5803835015641292
+gpt-5.4 0.0 locked 0.0
+glm-5 0.6999721932568648 locked 0.6999721932568648
+Signal cell contributions per 100 [[14.08069053 13.86285483 14.21120496 14.91117715 10.6520913  11.65903951
+  11.4689642  12.46516279]
+ [30.35995945 28.01959448 28.60210636 23.67647202 26.52681844 24.46908122
+  28.77957595 25.21759819]]
+blind gross and fallback 44.44064998262078 44.44064998262078
+all categories gross and fallback 52.455534700382344 52.455534700382344
+one bit gross and fallback 45.27113660062565 44.571164407368784
+Gated model scores minus best other by category, contributions per 100
+{'algorithm': -0.5445487198470629, 'bug_fixing': -1.2651233924226626, 'code_completion': -3.2533889468196038, 'code_generation': -0.31282586027111575, 'code_refactoring': -1.6114633298574905, 'code_understanding': -0.18590893291623217, 'data_science': -0.5908932916232186, 'multi_language': -0.6779423010079945, 'test_generation': -5.425790754257908}
+
+Probing 7080 ID test 2919 excluded incomplete rows False
+Values in points per 100. Locked is the realized change for both fixed choice rules.
+Model | blind | categories | probing bit on test | locked | optimized test interval | selected categories
+claude-opus-4-6 1.619607 1.758517 2.639870 2.639870 [2.77463515,2.77463515] bug_fixing code_completion code_generation code_understanding data_science multi_language
+claude-sonnet-4-6 0.000000 0.000000 0.000000 0.000000 [0.08044119,0.08044119]
+gpt-5.4 0.000000 0.454090 3.118241 3.422881 [3.46994961,3.46994962] code_generation code_refactoring code_understanding test_generation
+glm-5 0.000000 0.000000 0.689901 0.689901 [1.35657359,1.35657359] algorithm code_generation code_refactoring
+kimi-k2.5 0.000000 0.274066 0.342251 0.392220 [0.45684321,0.45684321] code_understanding data_science
+MiniMax-M2.7 0.000000 0.000000 0.000000 0.000000 [0.25578226,0.25578227]
+Qwen3-Max 0.000000 0.469339 1.841293 2.084302 [1.89729826,1.89729826] algorithm data_science multi_language test_generation
+qwen3.5-plus 0.000000 0.536713 0.852911 0.852911 [1.41194910,1.41194911] algorithm bug_fixing data_science
+Joint block [0, 1] B C O H, then optimal fee bounds 42.21278063 43.83238780 48.14387918 51.73195044 5.92036000 5.92036000
+Joint block [0, 1, 2] B C O H, then optimal fee bounds 39.66942446 43.83238780 46.96793537 51.73195044 8.58647818 8.58647818
+Joint block [6, 7] B C O H, then optimal fee bounds 43.83238780 43.83238780 50.72589814 51.73195044 2.56670819 2.56670819

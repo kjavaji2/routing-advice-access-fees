@@ -1,0 +1,1 @@
+3555 feasible specifications, both endpoints passed. Includes m=1 and zero masses.

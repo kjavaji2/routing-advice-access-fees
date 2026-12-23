@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the preprint listed under preferred-citation."
+title: "How much is a replaceable AI worth?"
+version: "1.0.0"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25551997"
+license: MIT
+repository-code: "https://github.com/kjavaji2/routing-advice-access-fees"
+authors:
+  - family-names: Javaji
+    given-names: Karan
+    orcid: "https://orcid.org/0009-0007-0694-5602"
+preferred-citation:
+  type: report
+  title: "How much is a replaceable AI worth? Free routing advice and the price of model access"
+  authors:
+    - family-names: Javaji
+      given-names: Karan
+      orcid: "https://orcid.org/0009-0007-0694-5602"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25551997"
+  license: CC-BY-4.0
+  url: "https://doi.org/10.5281/zenodo.25551997"
+  notes: "Preprint"

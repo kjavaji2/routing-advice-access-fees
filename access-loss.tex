@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,booktabs,xcolor,fancyhdr,hyperref}
+\geometry{left=27mm,right=27mm,top=26mm,bottom=26mm,headheight=15pt,headsep=8mm}
+\definecolor{ink}{HTML}{172F49}
+\definecolor{accent}{HTML}{006B60}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+pdftitle={How much is a replaceable AI worth?},pdfauthor={Karan Javaji}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Karan Javaji}
+\fancyhead[R]{\sffamily\small\color{accent}Information design and access to AI}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Preprint v1.0.0\quad / \quad 23 December 2026}
+\fancyfoot[R]{\sffamily\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.05em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\topic}[1]{\par\medskip\pagebreak[1]\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\heading}[1]{\par\bigskip\pagebreak[3]\noindent{\Large\bfseries\color{ink}#1}\par\nopagebreak\smallskip}
+\raggedbottom
+\begin{document}
+\noindent{\sffamily\bfseries\color{accent}INDUSTRIAL ORGANIZATION\quad / \quad INFORMATION ECONOMICS\hfill 1.0}
+\par\bigskip
+\noindent{\fontsize{22}{26}\selectfont\bfseries\color{ink}How much is a replaceable AI worth?\par}
+\noindent{\large Free routing advice and the price of model access}\par\medskip
+\noindent Karan Javaji\quad\href{https://orcid.org/0009-0007-0694-5602}{\small ORCID 0009-0007-0694-5602}\quad\href{https://doi.org/10.5281/zenodo.25551997}{\small DOI 10.5281/zenodo.25551997}\par\bigskip
+\begingroup\small\noindent\textbf{Abstract.}
+A model supplier is required to let every customer keep its routing advice, including customers who decline to subscribe. We study a one-shot model in which that advice is the buyer's only information before a job is dispatched. The supplier can still charge for a model that loses to a rival on every task type and adds no value to blind assignment. Its advice says when to use the model and leaves buyers uncertain which rival would replace it. Given the two menu sizes and four benchmark scores, we give the exact range of the optimal fee. When both measured access premiums are zero the fee can reach $k(m-1)/(m+k(m-1))$ of a job's value, with $m$ independent models and $k=\min\{r,m\}$ for $r$ restricted ones. An independent diagnosis priced at $t$ caps the excess fee at $t$, and a checkable retry costing $\kappa$ caps it at $(m-1)\kappa$. A linear program prices a known score matrix. In an exploratory replay on a public coding benchmark with the job category hidden from the dispatcher, one yes/no message reverses the ranking of two models by the cost of losing access. In a second, low-powered check with categories public the effect does not appear. No buyer payments or provider conduct are observed.
+\par\medskip\noindent\textbf{JEL} D42, D82, D83, L15\quad\textbf{Keywords} information design, model routing, access fees
+\par\endgroup
+
+\heading{1\quad A model that never wins}
+Imagine a digital service that assigns jobs to AI systems before any system runs. A lab offers a free classifier and sells a subscription for one additional model. The buyer can run the classifier independently after cancelling. Three equally likely types of job have the following payoffs.
+
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Job type & Independent A & Independent B & Restricted model & Free message\\
+\midrule
+1 & 1 & 0 & 0.9 & Blue\\
+2 & 0 & 1 & 0.9 & Blue\\
+3 & 1 & 0 & 0 & Grey\\
+\bottomrule
+\end{tabular}
+\end{center}
+Without the message, A wins with $2/3$ against $0.6$. With the type, an independent model always wins. With the message, the restricted model wins on blue jobs. The subscription raises expected output from $2/3$ to $2.8/3$. A buyer who commits before learning the colour will pay up to $0.8/3$. Every recommendation can be honest and optimal given the message.
+
+The supplier profits from leaving a particular question unanswered. When blue appears, which independent model should take the job if access ends? Giving the customer an identical copy of the classifier leaves that question unanswered too.
+
+For this market the fee is already optimal. Replace every use of the restricted model with an equal lottery over A and B. It can lose at most $0.4$ on each of types 1 and 2, and nothing on type 3. No supplier signal can create a larger advantage than $0.8/3$. This simple upper certificate extends to arbitrary finite menus in Section 5.
+
+\heading{2\quad The access contract}
+A finite state $i$ has probability $p_i$. It represents information available to a routing service before execution. Payoffs are expected job values conditional on that information. Quality, latency and operating costs can enter these values, subject to normalization in $[0,1]$. The $m\ge1$ independent actions pay $v_{ij}$ and the $r\ge1$ actions sold together by one supplier pay $u_{ig}$. Independent execution is available competitively at the prices already used to compute payoffs. The incremental cost of a subscription is zero.
+
+The supplier publicly commits to a free signal $S$ with a finite message set and a nonnegative access fee per job. The buyer accepts or declines before seeing the message, then receives the same message under either contract and chooses one action. The buyer is risk neutral and accepts at indifference. The signal can disclose all, some or none of the state. Buyers know the prior and the rule. There is no private information at signing. With public covariates the analysis can be carried out separately within each observable cell when contracts may condition on it.
+
+Three assumptions carry every result. First, each job is executed once. The buyer cannot check a result and then try another model. Second, the supplier's signal is the buyer's only information about the state before dispatch. Third, the signal must reach subscribers and nonsubscribers alike. Section 4 prices the first two: a diagnosis sold by someone else, and a checkable retry. The timing is also fixed. There is one buyer type, the fee is set before the message, and the supplier commits to $S$ in public. Charging per use after the message would give the supplier a reason to recommend its own model too often, and needs a different analysis.
+
+Write $X(S)$ for gross expected value with all actions and $Y(S)$ for value after losing the restricted ones. For example,
+\[
+ Y(S)=\sum_s\max_{j}\sum_i p_i\Pr(s\mid i)v_{ij}.
+\]
+The buyer's choices maximize conditional expected value. A fee above $X-Y$ loses the customer and a lower one forgoes revenue. Thus the supplier chooses $S$ to maximize $\Delta(S)=X(S)-Y(S)$. Denote the optimum by $R$. It is also the largest production loss from withdrawing access while preserving the same information, measured before fee transfers. A supplier required to give specific advice may achieve less.
+
+\topic{Four benchmark scores}
+Let $B,C$ be the best fixed-action values without and with access. Let $O,H$ be the corresponding values when $i$ is observed. Set $d=C-B$ and $f=H-O$. We call the restricted models \emph{replaceable} when both measured premiums are zero, $d=f=0$. No restricted model is then the best blind choice, and in every state some independent model matches or beats each of them. The restricted model of Section 1 is replaceable. Formally,
+\[
+\begin{array}{ll}
+B=\max_j \E v_{ij}, & C=\max\{B,\max_g \E u_{ig}\},\\
+O=\E o_i,\quad o_i=\max_j v_{ij},&
+H=\E h_i,\quad h_i=\max\{o_i,\max_g u_{ig}\}.
+\end{array}
+\]
+The informed benchmark is attainable only to the extent that the state is observable before dispatch. Realized model outcomes generally are not. The data exercise uses category means exclusively.
+
+\topic{Why the common signal matters}
+A wholly integrated withdrawal that also removes $S$ leaves just $B$ in this model. Its gross loss is $\Delta(S)+Y(S)-B$. These are distinct interventions. Client ownership of the router protects the second term. The first can remain large. If the buyer already knows the state, only $f$ survives. If the buyer learns the state independently with probability $\pi$, the fee for a given signal is $\pi f+(1-\pi)\Delta(S)$.
+
+Free advice is a constraint here. The supplier would not choose it. A supplier allowed to withhold the signal from nonsubscribers earns $X(S)-B$, and $H-B$ with full disclosure to subscribers alone. The question is how much of $H-B$ survives a requirement that advice be portable. $R$ is the answer. When the upper end $U$ of Theorem~\ref{range} equals $H-B$, the requirement can protect nothing in the worst case.
+
+\topic{Interpretation}
+The model describes a choice among approved services. Joint restrictions can cover several versions, tools or specialist modes. Counting clones as distinct enlarges a worst-case bound. A known payoff matrix permits the tighter calculation in Section 5.
+
+\heading{3\quad What four benchmark scores identify}
+
+\begin{theorem}[Sharp range of the optimized fee]\label{range}
+Let $m,r\ge1$ and let the summaries satisfy
+\[
+ 0\le B\le O\le H\le1,\qquad B\le C\le H,\qquad O\le mB,\qquad f\le rC.
+\]
+These conditions are necessary and sufficient for some finite market with payoffs in $[0,1]$ to have these summaries. Over all such markets the set of possible values of $R$ is the entire interval
+\[
+\boxed{\quad [L,U]=\left[\max\{d,f\},\
+\min\left\{H-B,\ \frac{(m-1)rC+f}{m}\right\}\right].\quad}
+\]
+The top endpoint can be attained while attaining $H$ with access. The bottom endpoint can be attained even when the supplier chooses its signal freely.
+\end{theorem}
+
+The range concerns different underlying markets with the same summaries. Within any given market, a signal can be chosen to attain its own optimum. The number of latent states is unrestricted. A fixed small number of states can tighten the range.
+
+\begin{proof}
+No information and full disclosure give the two lower bounds. Also $X\le H$ and $Y\ge B$. Consider messages on which access has a positive conditional advantage. Assign each to a maximizing gated action. Let $A$ be their combined contribution to $X$, including message probabilities, and $D$ their contribution to $Y$. The remaining messages contribute no difference. Since the payoffs are nonnegative and each fixed gated action earns at most $C$, summing the selected contributions gives $A\le rC$.
+
+On each such message the best independent choice earns at least the average over the $m$ independent actions. Their statewise sum is at least $o_i$, which is at least the chosen payoff minus $h_i-o_i$. Thus $mD\ge A-f$. It follows that
+\[
+ m\Delta=m(A-D)\le(m-1)A+f\le(m-1)rC+f .
+\]
+These inequalities apply to arbitrary randomization and arbitrary numbers of messages.
+
+\emph{Feasibility.} The first conditions in the statement hold by definition. The last two follow from bounding a maximum by a sum. The constructions below prove sufficiency. A mass assigned to a winner earns that action one, with all unassigned actions earning zero. Mass can be subdivided finitely. Independent and gated winners may coincide on an atom, one of each. Leave mass $1-H$ empty throughout.
+
+\emph{Lower endpoint.} Allocate $O$ to independent winners, filling bins of capacity $B$ in order. The first gets $B$. On a disjoint mass $f$, assign gated winners in bins of capacity $C$, filling the first before the others. If $f<C$, also assign the first gated action to $C-f$ within the independent mass, starting with the first independent winner. This fits because $C\le H$.
+
+The four summaries are as required. Replacing every gated choice by the first independent action can lose at most the mass where some gated action wins and that independent action does not. This mass is $f+(C-f-B)_+=L$. Optimization over fallback choices can only reduce that loss.
+
+\noindent\emph{Upper endpoint.} For $m=1$, $O=B$ and both bounds equal $f$.
+For $m>1$ set
+\[
+ s=\min\left\{\frac{O-B}{m-1},\frac{rC-f}{m}\right\},
+ \qquad A=f+ms .
+\]
+Here $0\le s\le B$, $A\le rC$ and $A\le H$. In particular,
+\[
+ 0\le B-s\le H-A=O-ms\le m(B-s).
+\]
+Partition an active mass $A$ among gated actions in bins of capacity $C$, filling the first one first. Give each positive bin its own message, naming its gated winner. When $A>0$ split each bin proportionally. Within it, a fraction $f/A$ has no independent winner and a fraction $s/A$ has each of the $m$ independent winners. The message reveals the bin alone. Across the active messages the independent optimum totals $s$ while the gated winners earn $A$. Skip the active part when $A=0$.
+
+Assign the remaining winner mass $H-A$ to independent actions in bins of capacity $B-s$, filling the first bin first. Reveal that independent winner. If $A<C$, also assign the first gated action on $C-A$ of this mass. That addition creates no conditional advantage. Reveal empty jobs separately.
+
+Every informed benchmark is preserved. The best independent mean is $B$ and the best unrestricted mean is $C$. With access the signal delivers $H$. The fee is
+\[
+ A-s=f+(m-1)s=\min\{H-B,\ ((m-1)rC+f)/m\}.
+\]
+This proves attainability with finite support.
+
+\emph{Interpolation.} In both constructions the first independent action attains $B$, and the first gated action attains $C$. Mix the two state spaces with disjoint labels, keeping action names common. This preserves all four summaries exactly. The optimal fee varies continuously with the mixture probability. Indeed, for any fixed signal on the union, each optimized value is a maximum of expected payoffs of decision rules taking values in $[0,1]$. Each is 1-Lipschitz in the mixing weight, uniformly over signals. The supremum of the differences is therefore 2-Lipschitz. The finite formulation in Section 5 proves existence. The intermediate value theorem completes the claim.
+\end{proof}
+
+\begin{cor}[Two zero premiums]\label{zero}
+If $d=f=0$ and $k=\min\{r,m\}$, the largest possible fee over all such summaries is
+\[
+                     \frac{k(m-1)}{m+k(m-1)} .
+\]
+\end{cor}
+\begin{proof}
+The bound is at most $\min\{1-B,rB(m-1)/m\}$ and at most $(m-1)/m$ because $B\ge H/m$. Intersect the increasing and decreasing lines. For equality take $H=O=1$ and $B=C=m/[m+k(m-1)]$ in Theorem~\ref{range}.
+\end{proof}
+With one gated action the bound approaches one half as the independent menu grows. With $r\ge m$ it is $1-1/m$. In the extremal markets for either case a restricted winner ties with an independent winner on each atom. Lower the restricted payoffs slightly and the restricted models lose strictly in every state. Blind and informed premiums stay zero and the proposed signal loses at most the size of the perturbation.
+
+\heading{4\quad What independent advice can change}
+A buyer can also purchase a complete diagnosis at a competitive price $t\ge0$. It discloses $i$ before dispatch. The buyer makes this separate purchase decision after choosing a menu but \emph{before} seeing the free message. It can choose diagnosis on either menu. Let $R_t$ be the supplier's optimized fee under this timing.
+
+\begin{theorem}[Price of an independent diagnosis]\label{diag}
+For any given matrix, $f\le R_t\le\min\{R,f+t\}$. Given just the four scores and menu sizes, the sharp upper bound is
+\[
+                          \sup R_t=\min\{U,f+t\}.
+\]
+One and the same market and one supplier signal achieve this envelope at every $t$.
+\end{theorem}
+\begin{proof}
+Full disclosure delivers $f$. With free message system $S$, willingness to pay is
+\[
+             \max\{X(S),H-t\}-\max\{Y(S),O-t\}.
+\]
+The first maximum never exceeds $H$, and the second is at least $O-t$. If the buyer purchases diagnosis with access, the difference is at most $f$. Otherwise it is at most $X(S)-Y(S)$. In the upper construction $X=H$ and $Y=H-U$, giving $H-\max\{H-U,O-t\}$. For $m=1$ full disclosure suffices.
+\end{proof}
+The lower bound $f$ need not be attained. An uninformative signal already earns $\max\{C,H-t\}-\max\{B,O-t\}$.
+
+\topic{Retries}
+Each job is executed once. Suppose instead that payoffs are determined by the state, results can be checked, and each further attempt on another independent model costs $\kappa$. A buyer without access then secures $O-(m-1)\kappa$ under any signal, and a buyer with access cannot exceed $H$. The fee is at most $f+(m-1)\kappa$. In the opening example the fee becomes $\tfrac23\min\{0.4,\max\{0,\kappa/2-0.1\}\}$. It is zero whenever a second attempt costs less than a fifth of a job's value. The coding scores in Section 6 come from automated tests, so this limit applies to them.
+
+\topic{What to put in an access agreement}
+Suppose a buyer retains a signal with independent value $Y$ after cancellation. Write its fallback regret as $e=O-Y$. For this signal
+\[
+ \Delta-f=(O-Y)-(H-X)\le e .
+\]
+This is an exact worst-case criterion across future expansions of the menu. Holding the independent payoffs and signal fixed, a single new action with state payoff $o_i$ gives $H=X=O$, $f=0$ and $\Delta=e$. Therefore $e\le\varepsilon$ is necessary and sufficient for a uniform guarantee that the premium exceeds the informed gain by at most $\varepsilon$ for every possible expansion, including actions that never improve on the best independent one.
+
+Revealing the identity of one maximizing independent action suffices to set $e=0$. This requires at most $m$ labels. A buyer could contract for fallback performance on eligible tasks without requesting model weights or the complete job description. A second recommendation chosen only to look plausible carries no such guarantee.
+
+\topic{Competition and distribution}
+Two otherwise identical buyers in the upper construction with diagnosis prices $t_1<t_2$ face a difference $\min\{U-f,t_2\}-\min\{U-f,t_1\}$ in maximum sustainable fees when priced separately. A common price, endogenous information supply or the option to wait for a message before purchasing diagnosis changes the game. The result isolates one reason why owning independent evaluation capacity can matter even for buyers with the same models. It does not establish that actual countries face these costs or that wealth will diverge.
+
+\heading{5\quad When paired model scores are available}
+The four numbers discard which rival can do which job. The entire matrix gives an exact answer via a small linear program. Write $w_{ig}$ for joint mass assigned to a message for gated action $g$ and $z_g$ for the fee contribution credited to that message.
+
+\begin{prop}[Replacement by lotteries]\label{lp}
+The optimal fee equals both values below. A signal with at most $r+1$ messages suffices.
+\begin{align}
+ R={}&\max_{w,z}\ \sum_g z_g \quad\text{subject to}\quad
+ w_{ig}\ge0,\quad \sum_g w_{ig}\le p_i,\nonumber\\[-2pt]
+ &\hspace{26mm}z_g\le \sum_i w_{ig}(u_{ig}-v_{ij})\quad\text{for every }g,j .
+ \tag{1}\\[4pt]
+ R={}&\min_{q_g\in\mathcal P_m}
+ \sum_i p_i\max\left\{0,\ \max_g\left[u_{ig}-\sum_j q_{gj}v_{ij}\right]\right\}.
+ \tag{2}
+\end{align}
+Here $\mathcal P_m$ is the probability simplex on the independent actions.
+\end{prop}
+\begin{proof}
+Take any signal and merge its positive-advantage messages by the optimal gated action. For each candidate independent replacement $j$ the sum of the original advantages in a group is bounded above by the sum of its gated payoff less the payoff of always using $j$. Consequently the original fee is feasible in (1).
+
+Conversely assign message $g$ with probability $w_{ig}/p_i$ in each positive-probability state. Send one residual message for unused mass. For each $g$ the buyer may choose $g$ with access, or something better. The best independent choice has already been allowed for in every constraint. The residual contributes a nonnegative difference. Thus the signal earns at least the objective. The optimizing $w$ exists by compactness after taking the largest feasible $z_g$.
+
+For (2), the unrestricted variables $z_g$ require dual weights on the $m$ inequalities for each $g$ to sum to one. The nonnegative shadow price of state mass is at least the difference between each gated payoff and its lottery. Minimizing it gives the displayed maximum. Finite linear programming duality gives equality.
+\end{proof}
+
+\topic{A diagnostic with economic content}
+Zero dependence for every possible signal is equivalent to covering every gated action by one fixed lottery over independent actions in every positive-mass state. The lottery may depend on the gated action. Allowing it to depend also on the unknown job silently gives the fallback more information. In the opening example no single lottery can cover a payoff of $0.9$ in both of the first two states.
+
+The two programs yield checkable numerical certificates. A proposed signal supplies a lower bound and any table of replacement probabilities supplies an upper bound. The replication checks both by integer arithmetic on a stated score grid. The direct-message reduction and the use of duality are applications of established methods.
+
+\heading{6\quad A change in which model matters most}
+We replay the \href{https://huggingface.co/datasets/Lance1573/route-anything-data/tree/bd361209720f27a2383857e314c554476bc81c5c}{archived CodeRouterBench score tables} of Zhou and coauthors \cite{agent,route}. Eight models faced 7,080 probing and 2,919 in-distribution test jobs. Removing whole jobs with a flagged zero-cost, zero-score Qwen3-Max record leaves 6,974 and 2,877 jobs. There are no shared task identifiers. Each state is one of nine coding categories. Use within-category mean scores and empirical frequencies. No dispatch decision sees a realized individual score.
+
+For each possible single-model withdrawal, search the $2^9$ category subsets on probing data. Fix the subset giving the highest access premium for the yes/no message asking whether the job belongs to the subset. Ties use the first mask in the replication order. Evaluate that same rule in the test distribution. The buyer can optimize in each test cell. The locked column also fixes the choices on both menus on probing data. The last column optimizes randomized disclosure on test means and serves only as a descriptive ceiling for that matrix.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrc}
+\toprule
+Removed model & Blind & Category & One bit & Locked & Ceiling & Four-score range\\
+\midrule
+Claude Opus 4.6 & 1.627 & 1.783 & 2.678 & 2.678 & 2.814 & [1.783, 9.642]\\
+Claude Sonnet 4.6 & 0 & 0 & 0 & 0 & 0.081 & [0, 8.015]\\
+GPT-5.4 & 0 & 0.461 & 3.164 & 3.473 & 3.521 & [0.461, 8.015]\\
+GLM-5 & 0 & 0 & 0.700 & 0.700 & 1.376 & [0, 8.015]\\
+Kimi K2.5 & 0 & 0.278 & 0.347 & 0.398 & 0.464 & [0.278, 8.015]\\
+MiniMax M2.7 & 0 & 0 & 0 & 0 & 0.260 & [0, 8.015]\\
+Qwen3-Max & 0 & 0.476 & 1.868 & 2.115 & 1.929 & [0.476, 8.015]\\
+Qwen3.5-Plus & 0 & 0.545 & 0.849 & 0.849 & 1.416 & [0.545, 8.015]\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\noindent Values are score points per 100. Each row selects its own bit. Locked measures differences between fixed policies. An inefficient fallback can push that difference above the optimized buyer's ceiling. All scores exclude token costs. The last column is the interval of Theorem~\ref{range} for that row.\par}
+
+On this matrix the upper end of the four-score interval is $H-B$ in every row. The second term would bind only if $(m-1)(rC-f)<m(O-B)$, and here the left side is about five times the right. The four scores therefore say little more than that the fee lies between the category premium and the whole gap between informed routing with access and the blind fallback. The linear program gives the ceiling column.
+
+\topic{Hold the signal fixed across withdrawals}
+Use the bit chosen for GPT-5.4 everywhere. It groups code generation, refactoring, understanding and test generation. With all models the optimal dispatcher uses GPT-5.4 in this group and Opus outside it. Removing GPT-5.4 costs 3.164 points, versus 1.984 for removing Opus. Without the bit the losses are 0 and 1.627. With all categories visible they are 0.461 and 1.783. The ranking reverses twice. Locking both one-bit policies gives 3.473 versus 2.593.
+
+\topic{A model that loses in all nine categories}
+The GLM-5 bit groups algorithms, code generation and refactoring. The best competitor changes across these categories. GLM-5 loses in each, yet wins in the pool. Total score with this bit falls from 45.271 to 44.571 on removal. Restoring the 148 incomplete records as reported gives 0.690 instead of 0.700. With category information the removal costs zero.
+
+This is an exploratory finite-distribution comparison. The chosen examples were noticed after inspecting the data. The archive provides neither repeated draws for every action here nor a record of a vendor withholding job categories. A dispatcher that already sees the category cannot be forced to forget it, and a real buyer usually knows whether a job is bug fixing or test generation. The hidden category is a device for showing what the program computes. No statistical population, price, market share or causal effect is estimated.
+
+\heading{7\quad What the result adds and where it can fail}
+
+\topic{Precedents}
+Kamenica and Gentzkow \cite{kg} supply the framework. Proposition~\ref{lp} is the standard direct-recommendation program and its dual \cite{bm} for the sender payoff equal to the value of all actions minus the value of the independent ones. Whitmeyer \cite{whit} shows that adding one undominated action raises the value of every experiment exactly when the action is \emph{refining}, a geometric condition on the beliefs at which it is chosen (Theorem 4.1 in the arXiv version). For a refining action that payoff is convex, full disclosure is optimal and the fee equals $f$. With one restricted action the fee can exceed $f$ only if that action is not refining, and his Lemma 4.3 gives the matching sufficient condition for several actions. The opening example is the smallest case that fails it. De Lara \cite{lara} studies related comparisons. The zero-fee test in Section 5 is the weak-inequality form of the lemma that an action is never a best response exactly when a mixture dominates it \cite{pearce}. The mechanism is therefore known. What we add is quantitative: the interval of Theorem~\ref{range} over markets with given menu sizes and four endpoint values, the cap of Theorem~\ref{diag}, and the calculation on a public score matrix.
+
+Es\H{o} and Szentes \cite{es} and Li and Shi \cite{ls} study sellers who control a buyer's information and charge before it arrives. With one independent action full disclosure is optimal here too. The departure is that the buyer's outside option also benefits from the signal. Armstrong and Zhou \cite{az} design information about competing products. Zheng and Chen \cite{zheng} study revealing free partial information before selling full information. Shi, Zhang and Chen \cite{shi} study disclosure and sale by a multiproduct monopolist. Bergemann, Bonatti and Smolin \cite{bbs} study menu pricing of token budgets. Here free advice survives refusal, the paid right expands feasible actions, and the buyer signs before learning the advice. The fully informed quality advantage can be zero. The buyer retains unrestricted control over dispatch.
+
+Zhou and coauthors \cite{route} analyze optimal routing under information and cost constraints. Shihab and coauthors \cite{valid} distinguish oracle gains from attainable performance. Zhang, Bao and Li \cite{zhang} study a platform choosing whether to route to an outside expert. Mahmood \cite{mahmood} studies routing when users can re-prompt, which is the retry margin of Section 4. Chen \cite{chen} shows what marginal success rates do and do not identify about a routing oracle. Our supplier controls disclosure while the buyer optimizes on both menus. The question is how much that difference in control can be worth.
+
+\topic{Relevance to restrictions}
+Anthropic reported a temporary interruption affecting Fable 5 and Mythos 5 and later announced a return of service \cite{event}. Huertas \cite{imf} studies a macroeconomic access shock using a calibrated production network. No aspect of the present exercise attributes strategic disclosure to any provider. The relevant empirical object for production analysis is the \emph{loss conditional on the information that survives}. A pricing transfer and a fall in output must be accounted for separately. Spillovers, safety externalities and reasons to restrict dangerous uses lie outside the payoff matrix.
+
+\topic{Refutation and scope}
+Record what an independent dispatcher sees before execution. Compare a vendor's retained advice with an independent prediction of the best fallback using the same eligible jobs, budget and capacity. Score both menus against the same withheld outcomes. If the independent dispatcher already attains the informed fallback value, excess willingness to pay from this mechanism is zero. A lab that cannot control any informative signal also lacks the proposed instrument. Commercial discounts, direct buyer knowledge and independent diagnosis can be decisive.
+
+\topic{A check with public categories}
+In the same archive's X12b forecast subset, make each of six categories public. Let the seller pool the recorded easy, medium and hard forecast labels into two messages per category. Select on 599 complete probing jobs and evaluate on 600 test jobs. For none of the eight individual withdrawals does the resulting premium strictly exceed both category alone and all labels, using test-cell best responses. The GPT-5.4 versus Opus reversal disappears. The check has little power. Of the 1,199 forecast labels, 1,061 are easy, 115 medium and 23 hard, so there is almost nothing to pool. Sparse cells and a different sample prevent assigning a cause. The first result does not establish that incomplete advice usually raises fees.
+
+\topic{Research status}
+We have not found an earlier statement of the interval in Theorem~\ref{range} and have not established that none exists. The model also applies to referrals among human experts.
+
+\heading{Sources and replication}
+\begingroup\small
+\renewcommand{\refname}{}
+\vspace{-2em}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{kg} E. Kamenica and M. Gentzkow. \href{https://doi.org/10.1257/aer.101.6.2590}{Bayesian Persuasion}. American Economic Review 101, 2011.
+\bibitem{bm} D. Bergemann and S. Morris. \href{https://doi.org/10.1257/jel.20181489}{Information Design: A Unified Perspective}. Journal of Economic Literature 57, 2019.
+\bibitem{pearce} D. G. Pearce. \href{https://doi.org/10.2307/1911197}{Rationalizable Strategic Behavior and the Problem of Perfection}. Econometrica 52, 1984.
+\bibitem{whit} M. Whitmeyer. \href{https://doi.org/10.1086/739326}{Making Information More Valuable}. Journal of Political Economy 134, 2026. \href{https://arxiv.org/abs/2210.04418}{arXiv 2210.04418}.
+\bibitem{lara} M. de Lara. \href{https://arxiv.org/abs/2510.11102}{Increasing Value of Information Implies Separable Utility}. arXiv 2510.11102.
+\bibitem{es} P. Es\H{o} and B. Szentes. \href{https://doi.org/10.1111/j.1467-937X.2007.00442.x}{Optimal Information Disclosure in Auctions and the Handicap Auction}. Review of Economic Studies 74, 2007.
+\bibitem{ls} H. Li and X. Shi. \href{https://doi.org/10.1257/aer.20151743}{Discriminatory Information Disclosure}. American Economic Review 107, 2017.
+\bibitem{az} M. Armstrong and J. Zhou. \href{https://doi.org/10.1257/aer.20210083}{Consumer Information and the Limits to Competition}. American Economic Review 112, 2022.
+\bibitem{zheng} S. Zheng and Y. Chen. \href{https://arxiv.org/abs/2002.10045}{Optimal Advertising for Information Products}. arXiv 2002.10045.
+\bibitem{shi} F. Shi, Y. Zhang and L. Chen. \href{https://doi.org/10.1111/1756-2171.70033}{Multi-Product Monopolist and Information Design}. RAND Journal of Economics 57, 16--38.
+\bibitem{bbs} D. Bergemann, A. Bonatti and A. Smolin. \href{https://cowles.yale.edu/sites/default/files/2026-03/d2502.pdf}{Menu Pricing of Large Language Models}. Cowles Foundation Discussion Paper 2502, 2026.
+\bibitem{agent} P. Zhou et al. \href{https://arxiv.org/abs/2606.22902}{Agent-as-a-Router: Agentic Model Routing for Coding Tasks}. arXiv 2606.22902.
+\bibitem{route} P. Zhou et al. \href{https://arxiv.org/abs/2611.05275}{Route Anything: A Study of Model and Policy Routing for General-Purpose AI Systems}. arXiv 2611.05275. \href{https://huggingface.co/datasets/Lance1573/route-anything-data}{Companion experimental data}, whose pinned revision carries the working title A Theory of Inference Routers.
+\bibitem{valid} I. F. Shihab, A. S. M.-I. Ahsan and M. N. Swaqeeb. \href{https://arxiv.org/abs/2608.08265}{Opportunity Is Not Realizability: Selection-Valid Diagnostics for Multi-LLM Routing}. arXiv 2608.08265.
+\bibitem{zhang} X. Zhang, S. Bao and H. Li. \href{https://doi.org/10.1080/29966892.2026.2717820}{Expert Routing and Self-Preferencing on AI Platforms}. Applied Operations and Analytics 2(1), 1--21, 2026.
+\bibitem{mahmood} R. Mahmood. \href{https://arxiv.org/abs/2602.09902}{Routing, Cascades, and User Choice for LLMs}. arXiv 2602.09902.
+\bibitem{chen} T.-R. Chen. \href{https://arxiv.org/abs/2607.03436}{What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings}. arXiv 2607.03436.
+\bibitem{event} Anthropic. \href{https://www.anthropic.com/news/fable-mythos-access}{Statement on the directive to suspend Fable 5 access} and \href{https://www.anthropic.com/news/redeploying-fable-5}{Redeploying Claude Fable 5}. June 2026.
+\bibitem{imf} G. Huertas. \href{https://www.elibrary.imf.org/view/journals/001/2026/231/article-A001-en.xml}{The Macroeconomic Impact of AI Access Disruptions}. IMF Working Paper 26/231, 2026.
+\end{thebibliography}
+\endgroup
+\topic{Verification}
+The accompanying \texttt{replay.py} computes each score comparison and bounds each optimum with feasible primal and dual solutions. Payoffs are rounded to $10^{-8}$ before summation. Integer probability weights have denominator $10^9$. Certificate gaps are below $10^{-7}$ in unit scores. The script \texttt{witnesses.py} verifies finite examples using rational arithmetic. The sensitivity check is in \texttt{forecasts.py}. The versioned archive is deposited on Zenodo under \href{https://doi.org/10.5281/zenodo.25551997}{DOI 10.5281/zenodo.25551997} and mirrored in the GitHub repository \href{https://github.com/kjavaji2/routing-advice-access-fees}{kjavaji2/routing-advice-access-fees}.
+
+\texttt{Access.lean} checks the finite upper bounds given the message constraints, the lottery certificate, fee best response, upper-construction mass inequalities, a zero-premium bound and independent-advice comparisons. Lean also checks merging messages given optimal actions and the converse payoff bound. Constructing the markets, interpolation, the application of strong duality and data analysis use separate written or computational arguments. The Lean file defines no signal, market or fee. Each checked statement is an inequality on real numbers or finite sums, and the text supplies its economic reading. No claim of full mechanization is made.
+
+\topic{Disclosure}
+The author used AI to develop the argument, review the literature, prepare the manuscript, and write and test the code. This preprint has not been peer reviewed. The text is released under CC BY 4.0 and the code under the MIT license. External data remain subject to their source terms.
+\end{document}
